@@ -1,0 +1,86 @@
+{
+    "supportsKeyboardFocus": true,
+    "dataRoles": [
+        {
+            "displayName": "Campos de búsqueda",
+            "name": "campos",
+            "kind": "Grouping",
+            "description": "Arrastra aquí los campos en los que quieres buscar (por ejemplo Nombre y DNI)."
+        }
+    ],
+    "objects": {
+        "general": {
+            "properties": {
+                "filter": {
+                    "type": { "filter": true }
+                }
+            }
+        },
+        "state": {
+            "properties": {
+                "text": {
+                    "type": { "text": true }
+                }
+            }
+        },
+        "search": {
+            "displayName": "Búsqueda",
+            "properties": {
+                "placeholder": {
+                    "displayName": "Texto de ayuda",
+                    "type": { "text": true }
+                },
+                "minChars": {
+                    "displayName": "Mínimo de caracteres",
+                    "type": { "numeric": true }
+                },
+                "keyColumn": {
+                    "displayName": "Campo a filtrar",
+                    "type": { "numeric": true }
+                },
+                "showCount": {
+                    "displayName": "Mostrar coincidencias",
+                    "type": { "bool": true }
+                }
+            }
+        },
+        "appearance": {
+            "displayName": "Apariencia",
+            "properties": {
+                "fontSize": {
+                    "displayName": "Tamaño de texto",
+                    "type": { "numeric": true }
+                },
+                "textColor": {
+                    "displayName": "Color del texto",
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "backgroundColor": {
+                    "displayName": "Fondo",
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "borderColor": {
+                    "displayName": "Borde",
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "accentColor": {
+                    "displayName": "Color de énfasis",
+                    "type": { "fill": { "solid": { "color": true } } }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "table": {
+                "rows": {
+                    "for": { "in": "campos" },
+                    "dataReductionAlgorithm": {
+                        "window": { "count": 30000 }
+                    }
+                }
+            }
+        }
+    ],
+    "privileges": []
+}
